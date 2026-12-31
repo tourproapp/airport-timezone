@@ -18,6 +18,7 @@ jobs:
           node-version: 22
           cache: npm
           registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@11.5.1
       - run: npm ci
       - run: npm test
       - name: verify release version
