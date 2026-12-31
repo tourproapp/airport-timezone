@@ -33,14 +33,11 @@ npm install
 npm test   # builds + runs node:test suite
 ```
 
-## Publishing
+## Releasing
 
-Publishing is manual for now. You need an npm account that belongs to the `@tourproapp` npm org, then:
+Releases publish through `.github/workflows/publish.yml` when a GitHub release is published. The release tag must be `vX.Y.Z` and match `package.json`.
 
-```bash
-npm login
-npm publish --access public
-```
+npm trusted publishing can only be configured after the package exists on npm. Publish the first version manually with an account in the `@tourproapp` npm org, then configure the GitHub Actions trusted publisher for this repository and workflow in the npm package settings.
 
 `prepublishOnly` runs the build and test suite automatically.
 
